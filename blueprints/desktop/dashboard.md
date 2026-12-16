@@ -62,6 +62,14 @@ No system data schema, API contract, confirmed aggregation rules or backend stat
 | Congestion classification distribution | Actual classifications, supported categories and a defined aggregation. | Render the distribution only if all three are supported. Otherwise render the unavailable state defined in Section 4. |
 | Failed processing jobs | Actual processing jobs mapped to a confirmed failure state. | Separate from suspected incidents in the attention area. Include only if failure status is confirmed by the system. |
 
+### Chart and table content
+
+- **Vehicle detections over time:** Chart title is “Vehicle detections over time.” The horizontal axis uses timestamps from the confirmed source time basis; the vertical axis uses the source-provided detection count and unit. Show a legend only when multiple supported series exist. Do not select an arbitrary time window or add a filter.
+- **Congestion distribution:** If supported, identify the categories using the system's confirmed names and show the actual aggregation unit. Do not create labels or a legend for undocumented categories.
+- **Metric tiles:** Keep the requested metric labels exactly as specified in Section 1.3. Show a numeric value, unit and time context only when supplied or confirmed by the system. Do not add comparisons, trends or secondary statistics without a documented source.
+- **Recent processing jobs:** Use these columns, in order, when their source fields are supported: Video / job, Status, Progress, Started, Completed. The Video / job cell may contain the job identifier and associated video; use system-provided identifiers and names. The Progress column is included only when meaningful progress is reported; otherwise omit it rather than showing an invented percentage. Omit unsupported timestamp columns, and format supplied timestamps consistently as described in `design-system/components.md`, Section 8. Use the source's confirmed newest-first ordering; its timestamp basis remains to be confirmed.
+- **Attention items:** Identify each item by the actual record fields and confirmed review/failure state supplied by the system. Do not invent incident categories, job failure reasons or event times.
+
 ### Data authenticity
 
 - Production values and records must come only from actual system output.
@@ -87,15 +95,28 @@ Use the existing RoadWatch application shell: primary navigation sidebar, top-le
 
 The attention area must remain visually distinct from the main trend visualization without using excessive cards, nested containers or decorative borders. Follow the task-first hierarchy and avoid unnecessary card nesting described in `design-system/foundations.md`, Sections 4–6, and `design-system/components.md`, Sections 7–8 and 14.
 
-### 4.3 Reference-size behavior
+### 4.3 Screen composition
+
+Use the following screen-specific placement on the existing desktop grid. These are Dashboard layout choices, not new global layout rules.
+
+| Region | Placement in the 12-column content grid | Alignment and content |
+|---|---|---|
+| Page header | Full width | “Dashboard” aligned left; **Upload Video** and **View Processing Results** aligned right on the same row. Keep the header above all dashboard data. |
+| Metrics | Four equal tiles, each 3 columns, across one row | Keep all four metric labels and values aligned consistently. The metric row follows the page header. |
+| Visualization row | Vehicle detections: 8 columns; congestion distribution: 4 columns | Place the primary time-series visualization on the left. Keep the conditional congestion distribution on the right, in the same position when showing its unavailable state. |
+| Operations row | Recent processing jobs: 8 columns; attention area: 4 columns | Place the jobs table on the left. Place the attention area on the right, with suspected incidents and failed processing jobs in separate vertically ordered subsections. |
+
+Use 24 px initial page padding and 24 px grid/section gaps, reusing `space-6` from `design-system/spacing-and-layout.md`, Sections 3 and 10. Keep the page header and metric row aligned to the same content edges. Use the existing component padding guidance; do not assign fixed card or chart heights where the system does not define them. The standard sidebar width, header height and exact chart/table heights are not specified by the foundations and must not be invented as global values.
+
+### 4.4 Reference-size behavior
 
 **1440 × 900:** Use the existing desktop application shell and provisional grid guidance. Give the primary detections visualization sufficient width for legible time-series interpretation. Keep metrics, recent jobs and attention content scannable in the hierarchy above.
 
-**1280 × 800:** Preserve the same information order and access to both primary actions. Adapt columns and spacing using the existing layout guidance; allow the page to scroll vertically rather than hiding essential information. Keep any necessary horizontal overflow within the relevant table or panel, not the application shell.
+**1280 × 800:** Preserve the same region order, grid proportions and access to both primary actions. Use the existing compact desktop guidance to reduce unnecessary margins while retaining the 8/4 visualization and operations split where content remains legible. Allow the page to scroll vertically rather than hiding essential information. Keep any necessary horizontal overflow within the relevant table or panel, not the application shell.
 
-Use the existing desktop grid guidance (up to 12 columns, with adaptive or reduced-column arrangements where appropriate), 24 px initial page padding and shared spacing scale in `design-system/spacing-and-layout.md`, Sections 3, 9 and 10. Those values are initial design references, not final breakpoint or device-support approvals. Do not add a new breakpoint or fixed screen-specific dimensions in this blueprint.
+Use the existing desktop grid guidance (up to 12 columns, with adaptive or reduced-column arrangements where appropriate) and shared spacing scale in `design-system/spacing-and-layout.md`, Sections 3, 9 and 10. Those values are initial design references, not final breakpoint or device-support approvals. Do not add a new breakpoint or fixed screen-specific dimensions in this blueprint.
 
-### 4.4 Components
+### 4.5 Components
 
 Reuse the initial component patterns documented in `design-system/components.md`:
 
@@ -107,7 +128,7 @@ Reuse the initial component patterns documented in `design-system/components.md`
 
 These are references to the existing component inventory, not approvals of final component visuals or variants. Follow the component state and data-authenticity rules in `design-system/components.md`; do not define new global components, token scales, radii, elevations or status enums here.
 
-### 4.5 Color and typography
+### 4.6 Color and typography
 
 - Dark is the default theme. Use the existing Dark semantic tokens from `design-system/colors.md`, Section 3.
 - Support Light using its existing semantic tokens from `design-system/colors.md`, Section 4.
@@ -210,3 +231,4 @@ If a dependency is not confirmed, represent the corresponding content as unavail
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-16 | Initial dashboard blueprint aligned to the existing RoadWatch design system. |
+| 1.1 | 2026-12-16 | Clarified desktop region placement and data-dependent chart/table content for Figma review. |
